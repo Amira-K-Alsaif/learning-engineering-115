@@ -200,50 +200,83 @@
   });
 
   async function drawCert(name) {
-    await Promise.all(['900 120px Vazirmatn', '700 60px Vazirmatn', '500 44px Vazirmatn'].map((f) => document.fonts.load(f)));
+    await Promise.all(['700 150px "Aref Ruqaa"', '700 120px Amiri', '800 60px Vazirmatn', '500 44px Vazirmatn'].map((f) => document.fonts.load(f)));
     const cv = $('certCanvas'), x = cv.getContext('2d');
-    const W = cv.width, H = cv.height, F = 'Vazirmatn, Tahoma, sans-serif';
-    x.clearRect(0, 0, W, H);
-    x.fillStyle = '#f6f2fb'; x.fillRect(0, 0, W, H);
-    // soft corner shapes
-    x.fillStyle = '#e3d6f6'; x.beginPath(); x.arc(0, H, 420, 0, Math.PI * 2); x.fill();
-    x.fillStyle = '#d3c0f1'; x.beginPath(); x.arc(W, 0, 360, 0, Math.PI * 2); x.fill();
-    x.fillStyle = '#eef6d4'; x.beginPath(); x.arc(W - 60, H - 40, 200, 0, Math.PI * 2); x.fill();
-    // frame
-    x.strokeStyle = '#3b1a86'; x.lineWidth = 14; x.strokeRect(60, 60, W - 120, H - 120);
-    x.strokeStyle = '#a5c63b'; x.lineWidth = 4; x.strokeRect(92, 92, W - 184, H - 184);
-    x.direction = 'rtl'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-    const cx = W / 2;
-    // school badge
-    x.fillStyle = '#3b1a86'; roundRect(x, cx - 170, 150, 340, 74, 37); x.fill();
-    x.fillStyle = '#fff'; x.font = `800 40px ${F}`; x.fillText('الثانوية ١١٥', cx, 201);
-    x.fillStyle = '#3b1a86'; x.font = `900 120px ${F}`; x.fillText('شهادة إتمام', cx, 390);
-    x.fillStyle = '#a5c63b'; roundRect(x, cx - 110, 420, 220, 10, 5); x.fill();
-    x.fillStyle = '#6b5f86'; x.font = `500 46px ${F}`; x.fillText('تشهد الثانوية ١١٥ بأن المعلمة', cx, 530);
-    // name, shrunk to fit
-    let size = 118; x.font = `900 ${size}px ${F}`;
-    while (x.measureText(name).width > W - 420 && size > 60) { size -= 4; x.font = `900 ${size}px ${F}`; }
-    x.fillStyle = '#2a1f45'; x.fillText(name, cx, 690);
-    x.strokeStyle = '#d6c6f1'; x.lineWidth = 3; x.beginPath(); x.moveTo(cx - 520, 730); x.lineTo(cx + 520, 730); x.stroke();
-    x.fillStyle = '#6b5f86'; x.font = `500 46px ${F}`; x.fillText('أتمّت البرنامج التدريبي', cx, 820);
-    x.fillStyle = '#5a34ad'; x.font = `800 64px ${F}`; x.fillText('«هندسة التعلّم: كيف نصمّم تعلّماً يبقى؟»', cx, 915);
-    x.fillStyle = '#6b5f86'; x.font = `500 40px ${F}`; x.fillText('بدروسه الثلاثة واجتياز اختباراته', cx, 990);
-    const date = new Intl.DateTimeFormat('ar-SA', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
-    x.font = `500 36px ${F}`; x.fillText(`حُرّرت في ${date}`, cx, 1050);
-    // signatures
-    const sig = (sx, title, lines) => {
-      x.fillStyle = '#6b5f86'; x.font = `700 36px ${F}`; x.fillText(title, sx, 1175);
-      x.fillStyle = '#3b1a86'; x.font = `800 44px ${F}`;
-      lines.forEach((l, k) => x.fillText(l, sx, 1238 + k * 56));
+    const W = cv.width, H = cv.height, cx = W / 2;
+    const V = 'Vazirmatn, Tahoma, sans-serif', R = '"Aref Ruqaa", Amiri, serif', A = 'Amiri, serif';
+    const DEEP = '#3b1a86', GOLD = '#b48b3c', INK = '#2a1f45', MUTED = '#6b5f86';
+    x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H);
+    // paper with a faint guilloche
+    x.fillStyle = '#fffdf8'; x.fillRect(0, 0, W, H);
+    x.save(); x.globalAlpha = 0.06; x.strokeStyle = DEEP; x.lineWidth = 2;
+    for (let r = 120; r < 1300; r += 34) { x.beginPath(); x.ellipse(cx, H / 2, r * 1.45, r, 0, 0, Math.PI * 2); x.stroke(); }
+    x.restore();
+    // frame: deep band, gold line, thin inner line
+    x.fillStyle = DEEP; x.fillRect(40, 40, W - 80, 26); x.fillRect(40, H - 66, W - 80, 26); x.fillRect(40, 40, 26, H - 80); x.fillRect(W - 66, 40, 26, H - 80);
+    x.strokeStyle = GOLD; x.lineWidth = 5; x.strokeRect(86, 86, W - 172, H - 172);
+    x.strokeStyle = DEEP; x.lineWidth = 1.5; x.strokeRect(100, 100, W - 200, H - 200);
+    // corner ornaments
+    const corner = (px, py, sx, sy) => {
+      x.save(); x.translate(px, py); x.scale(sx, sy);
+      x.strokeStyle = GOLD; x.lineWidth = 4;
+      x.beginPath(); x.moveTo(0, 150); x.quadraticCurveTo(0, 0, 150, 0); x.stroke();
+      x.beginPath(); x.moveTo(0, 100); x.quadraticCurveTo(10, 10, 100, 0); x.stroke();
+      x.fillStyle = DEEP; x.beginPath(); x.moveTo(34, 10); x.lineTo(58, 34); x.lineTo(34, 58); x.lineTo(10, 34); x.closePath(); x.fill();
+      x.restore();
     };
-    sig(W - 520, 'إشراف المعلمتين', ['نجاح السيف', 'صفية الغامدي']);
-    sig(520, 'مديرة المدرسة', ['بدرية البوقان']);
-    x.strokeStyle = '#d6c6f1'; x.lineWidth = 3;
-    [[W - 520], [520]].forEach(([sx]) => { x.beginPath(); x.moveTo(sx - 190, 1130); x.lineTo(sx + 190, 1130); x.stroke(); });
+    corner(112, 112, 1, 1); corner(W - 112, 112, -1, 1); corner(112, H - 112, 1, -1); corner(W - 112, H - 112, -1, -1);
+    x.direction = 'rtl'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    // school line with gold rules
+    const rule = (y, half, gap) => { x.strokeStyle = GOLD; x.lineWidth = 3; x.beginPath(); x.moveTo(cx - gap - half, y); x.lineTo(cx - gap, y); x.moveTo(cx + gap, y); x.lineTo(cx + gap + half, y); x.stroke(); };
+    x.fillStyle = DEEP; x.font = `800 42px ${V}`; x.fillText('الثانوية ١١٥', cx, 205); rule(192, 150, 160);
+    // title
+    x.fillStyle = DEEP; x.font = `700 150px ${R}`; x.fillText('شهادة إتمام', cx, 375);
+    x.fillStyle = GOLD; x.font = `700 40px ${V}`; x.fillText('برنامج تدريبي', cx, 445); rule(432, 160, 150);
+    // body
+    x.fillStyle = MUTED; x.font = `500 44px ${V}`; x.fillText('تشهد إدارة الثانوية ١١٥ بأن المعلمة', cx, 545);
+    let size = 124; x.font = `700 ${size}px ${A}`;
+    while (x.measureText(name).width > W - 560 && size > 64) { size -= 4; x.font = `700 ${size}px ${A}`; }
+    x.fillStyle = INK; x.fillText(name, cx, 690);
+    const nw = Math.min(x.measureText(name).width / 2 + 90, 700);
+    x.strokeStyle = GOLD; x.lineWidth = 3; x.beginPath(); x.moveTo(cx - nw, 735); x.lineTo(cx + nw, 735); x.stroke();
+    x.fillStyle = GOLD; x.beginPath(); x.moveTo(cx, 722); x.lineTo(cx + 13, 735); x.lineTo(cx, 748); x.lineTo(cx - 13, 735); x.closePath(); x.fill();
+    x.fillStyle = MUTED; x.font = `500 44px ${V}`; x.fillText('قد أتمّت بنجاح البرنامج التدريبي', cx, 825);
+    x.fillStyle = DEEP; x.font = `800 62px ${V}`; x.fillText('«هندسة التعلّم: كيف نصمّم تعلّماً يبقى؟»', cx, 915);
+    // hours
+    x.font = `700 40px ${V}`;
+    const hours = 'بواقع ساعتين تدريبيتين (٢)';
+    const hw = x.measureText(hours).width + 80;
+    x.fillStyle = '#f1eaf9'; roundRect(x, cx - hw / 2, 950, hw, 70, 35); x.fill();
+    x.strokeStyle = '#d6c6f1'; x.lineWidth = 2; roundRect(x, cx - hw / 2, 950, hw, 70, 35); x.stroke();
+    x.fillStyle = DEEP; x.fillText(hours, cx, 998);
+    // signatures
+    const sig = (sx, role, who) => {
+      x.strokeStyle = '#bfb2d6'; x.lineWidth = 2; x.beginPath(); x.moveTo(sx - 210, 1105); x.lineTo(sx + 210, 1105); x.stroke();
+      x.fillStyle = MUTED; x.font = `600 32px ${V}`; x.fillText(role, sx, 1152);
+      x.fillStyle = DEEP; x.font = `800 42px ${V}`; x.fillText(who, sx, 1204);
+    };
+    sig(W - 420, 'المعلمة المشرفة', 'نجاح السيف');
+    sig(cx, 'المعلمة المشرفة', 'صفية الغامدي');
+    sig(420, 'مديرة المدرسة', 'بدرية البوقان');
     // seal
-    x.fillStyle = '#3b1a86'; x.beginPath(); x.arc(cx, 1215, 88, 0, Math.PI * 2); x.fill();
-    x.strokeStyle = '#a5c63b'; x.lineWidth = 6; x.beginPath(); x.arc(cx, 1215, 72, 0, Math.PI * 2); x.stroke();
-    x.fillStyle = '#a5c63b'; x.font = `900 64px ${F}`; x.fillText('✦', cx, 1238);
+    const seal = (sx, sy) => {
+      x.save(); x.translate(sx, sy);
+      x.fillStyle = DEEP; x.beginPath(); x.arc(0, 0, 112, 0, Math.PI * 2); x.fill();
+      x.strokeStyle = GOLD; x.lineWidth = 5; x.beginPath(); x.arc(0, 0, 98, 0, Math.PI * 2); x.stroke();
+      x.fillStyle = '#d9c38c'; x.font = `700 36px ${V}`; x.fillText('✦', 0, -30);
+      x.fillStyle = '#fff'; x.font = `800 30px ${V}`; x.fillText('الثانوية', 0, 14);
+      x.fillText('١١٥', 0, 52);
+      x.restore();
+    };
+    seal(300, 650);
+    // date and number
+    const date = new Intl.DateTimeFormat('ar-SA-u-ca-gregory', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+    let h = 0; for (const ch of name + date) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    const no = 'LE115-' + h.toString(36).toUpperCase().padStart(6, '0').slice(-6);
+    x.fillStyle = MUTED; x.font = `500 30px ${V}`;
+    x.textAlign = 'right'; x.fillText(`تاريخ الإصدار: ${date}`, W - 190, 1272);
+    x.textAlign = 'left'; x.fillText(`رقم الشهادة: ⁦${no}⁩`, 190, 1272);
+    x.textAlign = 'center';
   }
 
   function roundRect(x, X, Y, w, h, r) {
