@@ -73,3 +73,14 @@ h2 { font-size: clamp(24px, 5vw, 32px); font-weight: 900; color: var(--deep); ma
 
 .foot { text-align: center; color: var(--muted); font-size: 14px; padding: 24px 16px 40px; }
 .foot p { margin: 2px 0; }
+
+@media (max-width: 440px) {
+  .step { gap: 10px; padding: 12px; }
+  .step .num { width: 36px; height: 36px; font-size: 15px; }
+  .step .state { display: none; }
+  .step b { font-size: 16px; }
+  .step small { font-size: 13px; }
+  .school { white-space: nowrap; font-size: 13px; padding: 5px 11px; }
+  .brand { font-size: 16px; }
+  .panel { padding: 16px 12px; }
+}
