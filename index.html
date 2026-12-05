@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هندسة التعلّم · الثانوية ١١٥</title>
+<meta name="description" content="برنامج تدريبي للمعلمات: كيف نصمّم تعلّماً يبقى؟ ثلاثة دروس مصوّرة واختبار قصير بعد كل درس، ثم شهادة إتمام.">
+<meta property="og:title" content="هندسة التعلّم: كيف نصمّم تعلّماً يبقى؟">
+<meta property="og:description" content="ثلاثة دروس مصوّرة، واختبار بعد كل درس، وشهادة إتمام. الثانوية ١١٥">
+<meta property="og:image" content="banner.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%233b1a86'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23a5c63b'>✦</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">✦</span><span>هندسة التعلّم</span></div>
+  <span class="school">الثانوية ١١٥</span>
+</header>
+
+<main id="app">
+  <section class="hero">
+    <span class="eyebrow">برنامج تدريبي للمعلمات</span>
+    <h1>هندسة التعلّم</h1>
+    <p class="lead">كيف نصمّم <b>تعلّماً يبقى؟</b> ثلاثة دروس مصوّرة قصيرة، وبعد كل درس أسئلة سريعة تفتح لكِ الدرس التالي، وفي النهاية شهادة إتمام باسمكِ.</p>
+    <ol class="steps" id="steps"></ol>
+  </section>
+
+  <section id="unit" class="panel" hidden>
+    <div class="unit-head">
+      <span class="eyebrow" id="unitTag"></span>
+      <h2 id="unitTitle"></h2>
+      <p id="unitDesc" class="muted"></p>
+    </div>
+    <div class="video" id="videoBox"><div id="player"></div></div>
+    <p class="hint" id="watchHint"></p>
+    <div class="quiz" id="quiz"></div>
+  </section>
+
+  <section id="cert" class="panel" hidden>
+    <div class="unit-head">
+      <span class="eyebrow">الخطوة الأخيرة</span>
+      <h2>شهادة الإتمام</h2>
+      <p class="muted">اكتبي اسمكِ كما تريدين أن يظهر في الشهادة.</p>
+    </div>
+    <form id="nameForm" class="name-form">
+      <input id="nameInput" maxlength="40" placeholder="الاسم الكامل" autocomplete="name" required>
+      <button class="btn" id="nameBtn" type="submit">إصدار الشهادة</button>
+    </form>
+    <p class="hint" id="editHint"></p>
+    <div class="cert-wrap" id="certWrap" hidden>
+      <canvas id="certCanvas" width="2000" height="1414"></canvas>
+      <div class="cert-actions">
+        <button class="btn" id="downloadBtn" type="button">تحميل الشهادة</button>
+        <button class="btn ghost" id="editBtn" type="button">تعديل الاسم</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>إشراف المعلمتين: نجاح السيف · صفية الغامدي</p>
+  <p>مديرة المدرسة: بدرية البوقان</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
